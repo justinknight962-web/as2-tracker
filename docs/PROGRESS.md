@@ -7,13 +7,14 @@ are recorded. Last updated 2026-12-20.
 ## Summary
 
 All phases except 7 (live integrations) are built, and every automated test
-passes on Linux. On Windows, the only check so far is the owner's: they
-installed a build cross-compiled on Linux and reported that it opened and
-worked. The Windows 11 checklist (KNOWN_ISSUES.md) has not been worked
+passes on Linux and in GitHub Actions, where the official Windows
+installers are also built. On Windows, the only check so far is the owner's:
+they installed a build cross-compiled on Linux and reported that it opened
+and worked. The Windows 11 checklist (KNOWN_ISSUES.md) has not been worked
 through, so the overlays, shortcuts and tray on Windows are still untested.
 The app was renamed from "AION Nexus" to **AS2 Tracker** and licensed under
-MIT before being made public. Next milestone: publish on GitHub, then
-Windows verification (below).
+MIT, and published at https://github.com/justinknight962-web/as2-tracker.
+Next milestone: the first release, then Windows verification (below).
 
 ## Phase status
 
@@ -52,7 +53,7 @@ Windows verification (below).
 | Demo data clearly labelled | Verified | Playwright: "Demo data" label on the meter and the saved fight, "Demo:" in the history list; Vitest: demo records get the simulated badge |
 | Unsupported integrations identified | Verified | Playwright: Live DPS shows "Live game combat data is unavailable"; Settings > Data sources and FEATURE_MATRIX.md list every provider and its status |
 | Automated tests pass | Verified on Linux | See test results |
-| Builds with documented commands | Verified on Linux | `npx tauri build --bundles deb`; Windows cross-build (TESTING.md). The Windows CI job has not run |
+| Builds with documented commands | Verified | `npx tauri build --bundles deb` on Linux; Windows cross-build (TESTING.md); `npx tauri build --bundles nsis,msi` on Windows in GitHub Actions |
 
 ## Test results (2026-12-20, Linux container)
 
@@ -66,7 +67,7 @@ Windows verification (below).
 | Upgrade from "AION Nexus" (by hand) | Smoke-test data moved into the old folder and file names, then the new binary started | Character, fight and backups copied on first start; log line "copied data from the earlier AION Nexus folder"; old folder unchanged |
 | Linux release build | `npx tauri build --bundles deb` | Exit 0, no compiler warnings |
 | Windows cross-build | `npx tauri build --target x86_64-pc-windows-gnu --bundles nsis` | Exit 0; unsigned `AS2 Tracker_0.1.0_x64-setup.exe`, 3.07 MiB. The same build under the old name was installed by the owner and reported working; this one has not been run on Windows yet |
-| Windows CI (MSVC, NSIS and MSI) | `.github/workflows/ci.yml` | Not run: the project is not on GitHub yet |
+| GitHub Actions CI (commit b1a0944) | `.github/workflows/ci.yml` | [Passed](https://github.com/justinknight962-web/as2-tracker/actions/runs/50673927972): typecheck, unit and e2e tests (Ubuntu); Rust tests (Ubuntu); Rust tests and NSIS + MSI build (Windows, MSVC). The installers were not installed |
 
 Performance results are in PERFORMANCE.md. Start-up met the target on Linux
 (about 1.4 s); memory did not (673–708 MB with two overlays open, under
@@ -91,8 +92,8 @@ upgrade from schema v1.
 
 ## Known blockers
 
-- No Windows machine was available to this build. The Windows CI job needs
-  the project on GitHub.
+- No Windows machine is available to automated tests; Windows checks
+  beyond building depend on someone running the checklist by hand.
 - No permitted live data source exists for combat, position, quests, market
   or boss timers (DATA_SOURCES.md). Phase 7 stays empty until one does.
 
@@ -124,12 +125,12 @@ upgrade from schema v1.
   makes a draft GitHub release; a person publishes it.
 ## Current task
 
-Publishing the project on GitHub as a public repository.
+Making the first release (v0.1.0): the tag builds a draft release for the
+owner to check and publish.
 
 ## Upcoming tasks (next milestone: Windows verification)
 
-1. Put the project on GitHub, let the CI workflow build the Windows
-   installers with MSVC, and publish the first draft release.
+1. Publish the v0.1.0 draft release.
 2. Install on a clean Windows 11 PC and run the checklist in KNOWN_ISSUES.md.
 3. Measure memory and start-up on Windows and record them in PERFORMANCE.md.
    If memory is still far above 200 MB, see the ideas there.

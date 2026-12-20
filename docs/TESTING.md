@@ -74,5 +74,6 @@ Windows.
   moving and resizing overlays, on Linux. Check the rest by hand on Windows 11
   using the checklist in KNOWN_ISSUES.md.
 - Installers (NSIS/MSI): built in CI on Windows or cross-built on Linux, then
-  installed by hand. No installer has been installed or run yet.
+  installed by hand. So far only a cross-built installer has been installed
+  (by the owner, under the app's earlier name).
 - Screen readers: keyboard and label checks are automated; a full NVDA pass is not.

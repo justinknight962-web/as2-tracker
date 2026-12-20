@@ -7,9 +7,9 @@
   display) and in Chromium (browser preview). On 2026-12-20 the owner
   installed an unsigned installer cross-built on Linux with MinGW
   (TESTING.md), under the app's earlier name, and reported that it opened
-  and worked on their Windows PC. The checklist below has not been worked
-  through, and the CI workflow that builds the official MSVC installers has
-  not run yet.
+  and worked on their Windows PC. GitHub Actions builds the official MSVC
+  installers on Windows (passing), but they have not been installed yet, and
+  the checklist below has not been worked through.
 - **The 200 MB memory target is not met on the only platform measured.**
   On Linux with software rendering the app used 375 MB (PSS, all processes)
   on the setup screen and 673–708 MB with the dashboard and two overlays

@@ -1,12 +1,15 @@
-# Builds the Windows installers when a version tag (v0.1.0, v0.2.0, ...) is
-# pushed, and attaches them to a DRAFT GitHub release. A draft is visible only
-# to maintainers: check it, then press "Publish release" on GitHub to make it
-# public. The installers are not code-signed (see docs/DEVELOPMENT.md).
+# Builds the Windows installers and attaches them to a DRAFT GitHub release
+# named after the app version (v0.1.0, ...). Start it from the Actions tab
+# ("Release" > "Run workflow") or by pushing a version tag. A draft is visible
+# only to maintainers: check it, then press "Publish release" on GitHub to make
+# it public; publishing creates the tag if it does not exist yet. The
+# installers are not code-signed (see docs/DEVELOPMENT.md).
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,14 +32,22 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: cargo test --manifest-path src-tauri/Cargo.toml
-      - name: Check the tag matches the app version
+      - name: Work out the release tag
+        id: tag
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match the app version $version in tauri.conf.json." >&2
+          tag="v$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match the app version ($tag) in tauri.conf.json." >&2
             exit 1
           fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "A release named $tag already exists. Raise the version first (docs/DEVELOPMENT.md)." >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - run: npx tauri build --bundles nsis,msi
       - name: Create a draft release with the installers
         shell: bash
@@ -44,8 +55,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sed "s#REPO_URL#$GITHUB_SERVER_URL/$GITHUB_REPOSITORY#g" .github/release-notes.md > release-notes.md
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "AS2 Tracker $GITHUB_REF_NAME" \
+          gh release create "${{ steps.tag.outputs.tag }}" --draft --target "$GITHUB_SHA" \
+            --title "AS2 Tracker ${{ steps.tag.outputs.tag }}" \
             --notes-file release-notes.md \
             src-tauri/target/release/bundle/nsis/*.exe \
             src-tauri/target/release/bundle/msi/*.msi

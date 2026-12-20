@@ -53,14 +53,17 @@ Publishing stays a manual decision:
 1. Update `CHANGELOG.md` and the version in `package.json`,
    `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` (all three must
    match).
-2. Commit, then push a tag for that version: `git tag v0.2.0 && git push
-   origin v0.2.0`.
-3. The `Release` workflow (`.github/workflows/release.yml`) runs the tests,
-   builds the NSIS and MSI installers on Windows and attaches them to a
-   **draft** GitHub release, using `.github/release-notes.md` as its text.
-   It stops if the tag does not match the version.
+2. Commit and push to `main`, then start the `Release` workflow: on GitHub,
+   Actions > Release > Run workflow (or `gh workflow run release.yml`), or
+   push a tag for that version (`git tag v0.2.0 && git push origin v0.2.0`).
+3. The workflow (`.github/workflows/release.yml`) runs the tests, builds the
+   NSIS and MSI installers on Windows and attaches them to a **draft**
+   GitHub release named `v<version>`, using `.github/release-notes.md` as
+   its text. It stops if a pushed tag does not match the version or a
+   release with that name already exists.
 4. Download the installer from the draft, test it on Windows, then press
-   "Publish release" on GitHub. Only then can other people see it.
+   "Publish release" on GitHub. Only then can other people see it, and the
+   tag is created then if it did not exist.
 
 Not done yet: code signing (installers trigger SmartScreen warnings until a
 certificate is configured for `tauri build`) and an update channel (the

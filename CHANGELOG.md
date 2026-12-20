@@ -16,8 +16,9 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ### Added
 
-- Release workflow: pushing a version tag builds the Windows installers and
-  attaches them to a draft GitHub release for a maintainer to publish.
+- Release workflow: started from the Actions tab or by pushing a version
+  tag, it builds the Windows installers and attaches them to a draft GitHub
+  release for a maintainer to publish.
 
 ### Fixed (since the first build)
 

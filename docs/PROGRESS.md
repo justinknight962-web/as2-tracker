@@ -121,11 +121,12 @@ upgrade from schema v1.
   build on first start (leaving the old one alone) and still imports files
   exported under the old name (`src-tauri/src/services/legacy.rs`). The
   database schema did not change.
-- **Releases are drafts**: pushing a version tag builds the installers and
+- **Releases are drafts**: the Release workflow (run by hand or by a version
+  tag) builds the installers and
   makes a draft GitHub release; a person publishes it.
 ## Current task
 
-Making the first release (v0.1.0): the tag builds a draft release for the
+Making the first release (v0.1.0): the Release workflow builds a draft release for the
 owner to check and publish.
 
 ## Upcoming tasks (next milestone: Windows verification)

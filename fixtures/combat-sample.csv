@@ -1,0 +1,6 @@
+event_id,t_ms,source_id,source_name,source_kind,target_id,target_name,skill_id,skill_name,kind,amount,overheal,crit
+1,0,me,Sample Daeva,player,dummy,Practice Dummy,s1,Sample Strike,damage,1200,0,false
+2,800,ally,Sample Ally,player,dummy,Practice Dummy,s2,Sample Arrow,damage,900,0,true
+3,1500,me,Sample Daeva,player,dummy,Practice Dummy,s1,Sample Strike,damage,1300,0,true
+4,2100,healer,Sample Healer,player,me,Sample Daeva,h1,Sample Mend,heal,700,200,false
+5,3000,me,Sample Daeva,player,dummy,Practice Dummy,s3,Sample Finisher,damage,2500,0,false

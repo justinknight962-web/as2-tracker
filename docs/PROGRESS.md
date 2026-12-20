@@ -67,6 +67,7 @@ Next milestone: the first release, then Windows verification (below).
 | Upgrade from "AION Nexus" (by hand) | Smoke-test data moved into the old folder and file names, then the new binary started | Character, fight and backups copied on first start; log line "copied data from the earlier AION Nexus folder"; old folder unchanged |
 | Linux release build | `npx tauri build --bundles deb` | Exit 0, no compiler warnings |
 | Windows cross-build | `npx tauri build --target x86_64-pc-windows-gnu --bundles nsis` | Exit 0; unsigned `AS2 Tracker_0.1.0_x64-setup.exe`, 3.07 MiB. The same build under the old name was installed by the owner and reported working; this one has not been run on Windows yet |
+| Release workflow (commit a1d5ffd) | Actions > Release > Run workflow | [Passed](https://github.com/justinknight962-web/as2-tracker/actions/runs/50675680745): draft release `v0.1.0` with `AS2.Tracker_0.1.0_x64-setup.exe` (3.06 MB) and `AS2.Tracker_0.1.0_x64_en-US.msi` (4.15 MB), unsigned, not installed yet |
 | GitHub Actions CI (commit b1a0944) | `.github/workflows/ci.yml` | [Passed](https://github.com/justinknight962-web/as2-tracker/actions/runs/50673927972): typecheck, unit and e2e tests (Ubuntu); Rust tests (Ubuntu); Rust tests and NSIS + MSI build (Windows, MSVC). The installers were not installed |
 
 Performance results are in PERFORMANCE.md. Start-up met the target on Linux
@@ -122,12 +123,13 @@ upgrade from schema v1.
   exported under the old name (`src-tauri/src/services/legacy.rs`). The
   database schema did not change.
 - **Releases are drafts**: the Release workflow (run by hand or by a version
-  tag) builds the installers and
-  makes a draft GitHub release; a person publishes it.
+  tag) builds the installers and makes a draft GitHub release; a person
+  publishes it.
+
 ## Current task
 
-Making the first release (v0.1.0): the Release workflow builds a draft release for the
-owner to check and publish.
+The first release, v0.1.0, is a draft waiting for the owner to install its
+installer on Windows and press "Publish release".
 
 ## Upcoming tasks (next milestone: Windows verification)
 

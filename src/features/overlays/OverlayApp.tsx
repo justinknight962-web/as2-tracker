@@ -1,9 +1,10 @@
 /**
  * Content of an overlay window ("index.html#/overlay/<kind>"). Display only:
- * it never sends input to the game. In edit mode it can be dragged and
- * resized; click-through is handled by the backend.
+ * it never sends input to the game. Unless it is locked, it can be dragged
+ * from anywhere and resized from the corner grip. A click-through overlay
+ * gets no mouse input until edit mode is on (handled by the backend).
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { GripHorizontal, X } from 'lucide-react';
 import { api } from '@/services/api';
@@ -49,18 +50,30 @@ export default function OverlayApp({ kind }: { kind: string }) {
   }, [kind]);
 
   if (!widget) return null;
-  const canMove = edit && !widget.locked && isTauri();
+  const canMove = !widget.locked && isTauri();
+  // Not data-tauri-drag-region: that only works on the element itself, and a
+  // double-click on it would maximise the overlay.
+  const drag = (e: MouseEvent) => {
+    if (!canMove || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
+    e.preventDefault();
+    void win().then((w) => w.startDragging());
+  };
+  const resize = (e: MouseEvent) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    void win().then((w) => w.startResizeDragging('SouthEast'));
+  };
   return (
     <div
-      className={cn('flex h-screen flex-col overflow-hidden rounded-lg border text-fg', edit ? 'border-dashed border-accent' : 'border-line/70')}
+      data-testid="overlay"
+      onMouseDown={drag}
+      title={canMove && !edit ? 'Drag to move' : undefined}
+      className={cn('group relative flex h-screen flex-col overflow-hidden rounded-lg border text-fg', edit ? 'border-dashed border-accent' : 'border-line/70', canMove && 'cursor-move')}
       style={{ background: `color-mix(in srgb, var(--nx-panel) ${Math.round(widget.opacity * 100)}%, transparent)`, fontSize: `${widget.fontScale * (widget.compact ? 12 : 14)}px`, ...(widget.accent ? { ['--nx-accent' as string]: widget.accent } : {}) }}
     >
-      <header
-        data-tauri-drag-region={canMove ? true : undefined}
-        onMouseDown={(e) => { if (canMove && e.button === 0 && !(e.target as HTMLElement).closest('button')) void win().then((w) => w.startDragging()); }}
-        className={cn('flex shrink-0 items-center gap-1.5 border-b border-line/60 px-2 py-1', canMove && 'cursor-move')}
-      >
-        {canMove && <GripHorizontal className="size-3.5 text-accent" aria-hidden />}
+      <header className="flex shrink-0 items-center gap-1.5 border-b border-line/60 px-2 py-1">
+        {canMove && <GripHorizontal className={cn('size-3.5 text-accent transition-opacity', edit ? 'opacity-100' : 'opacity-0 group-hover:opacity-100')} aria-hidden />}
         <span className="flex-1 truncate font-display text-[0.85em] font-semibold uppercase tracking-wider text-accent">{overlayKinds[kind] ?? kind}</span>
         <OverlayBadge kind={kind} />
         {edit && <button aria-label="Hide this overlay" className="text-muted hover:text-fg" onClick={() => void api.overlayToggle(kind, false)}><X className="size-3.5" /></button>}
@@ -69,10 +82,18 @@ export default function OverlayApp({ kind }: { kind: string }) {
         <OverlayBody kind={kind} compact={widget.compact} />
       </div>
       {edit && (
-        <div className="flex items-center justify-between border-t border-line/60 px-2 py-0.5 text-[10px] text-muted">
-          <span>{widget.locked ? 'Locked (unlock in Overlay Manager)' : 'Edit mode: drag the title, resize from the corner'}</span>
-          {canMove && <button aria-label="Resize" className="size-3 cursor-se-resize border-b-2 border-r-2 border-accent" onMouseDown={(e) => { e.preventDefault(); void win().then((w) => w.startResizeDragging('SouthEast')); }} />}
+        <div className="border-t border-line/60 px-2 py-0.5 pr-5 text-[10px] text-muted">
+          {widget.locked ? 'Locked (unlock in Overlay Manager)' : 'Edit mode: drag to move, resize from the corner'}
         </div>
+      )}
+      {canMove && (
+        <button
+          type="button"
+          aria-label="Resize overlay"
+          title="Drag to resize"
+          onMouseDown={resize}
+          className={cn('absolute bottom-0.5 right-0.5 size-3 cursor-se-resize border-b-2 border-r-2 border-accent transition-opacity', edit ? 'opacity-100' : 'opacity-0 focus-visible:opacity-100 group-hover:opacity-100')}
+        />
       )}
     </div>
   );

@@ -38,7 +38,7 @@ program, including this one.
 | Farming, Economy | Sessions with pause and resume, Kina/h, goals, price history, trades ledger, crafting check. |
 | Characters, Builds | Several characters, quick switching, per-character progress, gear and stat comparison. |
 | Daily and Weekly Tasks | Per-character, server-wide and account-wide tasks with automatic resets on a schedule you confirm. |
-| Overlays | Eight transparent always-on-top windows with profiles, opacity, click-through and lock. |
+| Overlays | Eight transparent always-on-top windows you drag into place, with profiles, opacity, click-through and lock. |
 | Everything else | Global shortcuts for the app only, notification centre, themes, backups, diagnostics, a 10-step first-run setup. |
 
 [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) lists each feature with its data source.

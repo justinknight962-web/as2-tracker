@@ -91,10 +91,10 @@ function WidgetCard({ w, open, monitors, desktop, onChanged }: { w: OverlayWidge
       </div>
       <div className="mt-2">
         <Switch checked={draft.compact} onCheckedChange={(v) => set('compact', v)} label="Compact" />
-        <Switch checked={draft.locked} onCheckedChange={(v) => set('locked', v)} label="Lock position" description="Prevents dragging, even in edit mode." />
-        <Switch checked={draft.clickThrough} onCheckedChange={(v) => set('clickThrough', v)} label="Click-through" description="Mouse clicks pass to the window below. Use edit mode to interact." />
+        <Switch checked={draft.locked} onCheckedChange={(v) => set('locked', v)} label="Lock position" description="Stops the overlay from being dragged or resized, even in edit mode." />
+        <Switch checked={draft.clickThrough} onCheckedChange={(v) => set('clickThrough', v)} label="Click-through" description="Mouse clicks pass to the window below, so the overlay cannot be dragged. Turn on edit mode to move it." />
       </div>
-      <p className="mt-1 text-xs text-muted">Position: {w.x == null ? 'default' : `${Math.round(w.x)}, ${Math.round(w.y ?? 0)}`} (drag it in edit mode)</p>
+      <p className="mt-1 text-xs text-muted">Position: {w.x == null ? 'default' : `${Math.round(w.x)}, ${Math.round(w.y ?? 0)}`} (drag the overlay to move it)</p>
       <div className="mt-3 flex justify-end gap-2">
         <IconButton label="Undo changes" icon={RotateCcw} disabled={!dirty} onClick={() => setDraft(w)} />
         <Button size="sm" variant="primary" disabled={!dirty || !valid} onClick={() => saveNow(draft)}>Save</Button>

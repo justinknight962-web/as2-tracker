@@ -60,7 +60,7 @@ Next milestone: the first release, then Windows verification (below).
 | Suite | Command | Result |
 |---|---|---|
 | Type check | `npm run typecheck` | Clean |
-| Front-end unit and component | `npm test` | 12 files, 86 tests passed |
+| Front-end unit and component | `npm test` | 13 files, 91 tests passed |
 | Rust | `npm run rust:test` | 146 passed, 0 failed |
 | End-to-end (browser preview) | `npx playwright test --trace off` | 11 passed |
 | Desktop smoke (release binary) | `xvfb-run -a dbus-run-session -- node e2e-desktop/smoke.mjs` | 7 of 7 steps passed |

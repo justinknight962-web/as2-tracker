@@ -13,6 +13,10 @@ All notable changes are listed here. Versions follow semantic versioning.
   (`aion-nexus.*.v1`) still import. Uninstall "AION Nexus" from Windows
   Settings > Apps once you have checked your data.
 - Licensed under MIT (LICENSE).
+- Overlays can be dragged from anywhere on them and resized from the grip
+  in the bottom-right corner (shown on hover), without turning on edit mode
+  first. Locked overlays stay put. Click-through overlays ignore the mouse,
+  so they still need edit mode (Ctrl+Shift+O) to be moved.
 
 ### Added
 

@@ -1,5 +1,5 @@
 # Builds the Windows installers and attaches them to a DRAFT GitHub release
-# named after the app version (v0.1.0, ...). Start it from the Actions tab
+# named after the app version (v0.1.1, ...). Start it from the Actions tab
 # ("Release" > "Run workflow") or by pushing a version tag. A draft is visible
 # only to maintainers: check it, then press "Publish release" on GitHub to make
 # it public; publishing creates the tag if it does not exist yet. The

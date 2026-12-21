@@ -128,12 +128,15 @@ upgrade from schema v1.
 
 ## Current task
 
-The first release, v0.1.0, is a draft waiting for the owner to install its
-installer on Windows and press "Publish release".
+The first public release is v0.1.1 (draggable overlays). Its draft is
+built by the Release workflow and waits for the owner to install it on
+Windows and press "Publish release". The earlier v0.1.0 draft was never
+published and can be deleted on GitHub (this session may not delete
+releases).
 
 ## Upcoming tasks (next milestone: Windows verification)
 
-1. Publish the v0.1.0 draft release.
+1. Publish the v0.1.1 draft release and delete the v0.1.0 draft.
 2. Install on a clean Windows 11 PC and run the checklist in KNOWN_ISSUES.md.
 3. Measure memory and start-up on Windows and record them in PERFORMANCE.md.
    If memory is still far above 200 MB, see the ideas there.

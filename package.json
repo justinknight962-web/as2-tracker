@@ -1,7 +1,7 @@
 {
   "name": "as2-tracker",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "type": "module",
   "description": "Unofficial, local-first companion app for AION 2 players (manual tracking, demo combat analytics, overlays). Not affiliated with NCSOFT.",

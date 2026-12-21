@@ -2,7 +2,9 @@
 
 All notable changes are listed here. Versions follow semantic versioning.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-21
+
+The first public release. Version 0.1.0 was built but never published.
 
 ### Changed
 
@@ -55,7 +57,7 @@ All notable changes are listed here. Versions follow semantic versioning.
 - Build: the Rust library is now desktop-only (`crate-type = ["rlib"]`), so
   the Windows installer can also be cross-built on Linux with MinGW.
 
-## [0.1.0] - not released
+## [0.1.0] - not published
 
 First complete build of the specification's MVP. Nothing has been published.
 

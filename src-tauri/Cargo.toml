@@ -1,6 +1,6 @@
 [package]
 name = "as2-tracker"
-version = "0.1.0"
+version = "0.1.1"
 description = "AS2 Tracker - unofficial local-first companion app for AION 2 (not affiliated with NCSOFT)"
 authors = ["AS2 Tracker contributors"]
 license = "MIT"

@@ -311,8 +311,8 @@ const PROVIDERS = [
 export async function mockInvoke(cmd: string, a: Record<string, unknown>): Promise<unknown> {
   const desktopOnly = () => fail('unavailable', 'This needs the desktop app (files, windows and notifications are not available in the browser preview).');
   switch (cmd) {
-    case 'app_info': return { name: 'AS2 Tracker', version: '0.1.0', os: 'browser', arch: '', dataDir: 'localStorage', logDir: '-', debug: true };
-    case 'diagnostics': return { appVersion: '0.1.0 (browser preview)', os: navigator.platform, arch: '', schemaVersion: 2, dbPath: 'localStorage', dbSizeBytes: (localStorage.getItem(KEY) ?? '').length, uptimeS: Math.round(performance.now() / 1000), memoryBytes: null, providers: PROVIDERS, recentErrors: [], startup: { schemaVersion: 2, migratedFrom: null, preMigrationBackup: null, recoveredFromCorruption: null, warnings: [] }, shortcuts: [], encounterCount: table('encounters').length, combatEventCount: 0 };
+    case 'app_info': return { name: 'AS2 Tracker', version: '0.1.1', os: 'browser', arch: '', dataDir: 'localStorage', logDir: '-', debug: true };
+    case 'diagnostics': return { appVersion: '0.1.1 (browser preview)', os: navigator.platform, arch: '', schemaVersion: 2, dbPath: 'localStorage', dbSizeBytes: (localStorage.getItem(KEY) ?? '').length, uptimeS: Math.round(performance.now() / 1000), memoryBytes: null, providers: PROVIDERS, recentErrors: [], startup: { schemaVersion: 2, migratedFrom: null, preMigrationBackup: null, recoveredFromCorruption: null, warnings: [] }, shortcuts: [], encounterCount: table('encounters').length, combatEventCount: 0 };
     case 'log_frontend_error': return null;
     case 'providers_list': return PROVIDERS;
     case 'settings_get': return db.settings;
